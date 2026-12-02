@@ -29,26 +29,21 @@
   </header>
 
   <main id="main">
-    <section class="film-section" id="film" aria-labelledby="film-title">
-      <div class="shell">
-        <h1 class="section-title" id="film-title">О компании</h1>
-        <figure class="film">
-          <div class="film-frame">
-            <video id="company-video" playsinline controls preload="none" poster="assets/film-poster.webp" aria-labelledby="film-title">
-              <source src="assets/company-film.mp4" type="video/mp4">
-              <a href="assets/company-film.mp4">Открыть ролик MP4</a>
-            </video>
-            <button class="film-play" id="film-play" type="button" aria-label="Воспроизвести ролик «Надёжная защита вашего дома»" hidden></button>
-          </div>
-          <p class="film-error" id="film-error" role="status" hidden>
-            Не удалось запустить плеер. <a href="assets/company-film.mp4">Открыть MP4</a>.
-          </p>
-        </figure>
+    <figure class="film" id="film">
+      <div class="film-frame">
+        <video id="company-video" muted playsinline controls preload="none" poster="assets/film-poster.webp" aria-label="Ролик «Надёжная защита вашего дома»">
+          <source src="assets/company-film.mp4" type="video/mp4">
+          <a href="assets/company-film.mp4">Открыть ролик MP4</a>
+        </video>
+        <button class="film-sound" id="film-sound" type="button" hidden>Включить звук</button>
       </div>
-    </section>
+      <p class="shell film-error" id="film-error" role="status" hidden>
+        Не удалось запустить плеер. <a href="assets/company-film.mp4">Открыть MP4</a>.
+      </p>
+    </figure>
 
     <section class="shell supplier" id="supplier" aria-labelledby="supplier-title">
-      <h2 class="section-title" id="supplier-title">Кровля и Изоляция – ваш надёжный поставщик</h2>
+      <h1 class="section-title" id="supplier-title">Кровля и Изоляция – ваш надёжный поставщик</h1>
       <div class="supplier-grid">
         <article class="supplier-card">
           <h3>Материалы для кровли</h3>
@@ -65,7 +60,6 @@
         <article class="supplier-card supplier-highlight">
           <h3>Для частных покупателей и организаций</h3>
           <p>Материалы для строительства нового дома и обновления существующей кровли.</p>
-          <a href="#materials">Перейти к каталогу</a>
         </article>
       </div>
     </section>

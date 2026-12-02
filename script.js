@@ -50,28 +50,86 @@ search.addEventListener("submit", (event) => {
   filterCategories();
 });
 
-const film = document.querySelector(".film");
+const filmFrame = document.querySelector(".film-frame");
 const video = document.querySelector("#company-video");
-const play = document.querySelector("#film-play");
+const sound = document.querySelector("#film-sound");
 const unavailable = document.querySelector("#film-error");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let wantsPlayback = !reducedMotion.matches;
+let filmInView = true;
 
-video.controls = false;
-play.hidden = false;
+video.muted = true;
+sound.hidden = false;
 
-async function playFilm() {
-  unavailable.hidden = true;
-  play.hidden = true;
-  video.controls = true;
-  film.classList.add("is-playing");
-  try {
-    await video.play();
-    video.focus({ preventScroll: true });
-  } catch {
-    unavailable.hidden = false;
-  }
+function playFilm() {
+  wantsPlayback = true;
+  video.play().catch((error) => {
+    if (error.name === "AbortError") return;
+    wantsPlayback = false;
+  });
 }
 
-play.addEventListener("click", playFilm);
+function enableFilmSound() {
+  sound.hidden = true;
+  video.muted = false;
+  if (video.volume === 0) video.volume = 1;
+  if (video.paused) playFilm();
+}
+
+sound.addEventListener("click", () => {
+  enableFilmSound();
+  video.focus({ preventScroll: true });
+});
+video.addEventListener("click", (event) => {
+  if (sound.hidden) return;
+  event.preventDefault();
+  enableFilmSound();
+});
+video.addEventListener("play", () => {
+  wantsPlayback = true;
+});
+video.addEventListener("pause", () => {
+  if (filmInView) wantsPlayback = false;
+});
+video.addEventListener("ended", () => {
+  wantsPlayback = false;
+});
+video.addEventListener("volumechange", () => {
+  if (!video.muted && video.volume > 0) sound.hidden = true;
+});
 video.addEventListener("error", () => {
   unavailable.hidden = false;
 });
+
+if ("IntersectionObserver" in window) {
+  const filmObserver = new IntersectionObserver(([entry]) => {
+    filmInView = entry.isIntersecting;
+    if (!filmInView) video.pause();
+    else if (wantsPlayback && video.paused && !video.ended) playFilm();
+  });
+  filmObserver.observe(filmFrame);
+} else if (wantsPlayback) {
+  playFilm();
+}
+
+let filmFadeFrame = 0;
+
+function updateFilmFade() {
+  filmFadeFrame = 0;
+  if (reducedMotion.matches) return;
+  const bottom = filmFrame.getBoundingClientRect().bottom;
+  const distance = Math.min(window.scrollY, window.innerHeight - bottom + 48);
+  const progress = Math.max(0, Math.min(1, distance / 140));
+  filmFrame.style.setProperty("--film-fade", progress);
+}
+
+function queueFilmFade() {
+  if (!reducedMotion.matches && !filmFadeFrame) {
+    filmFadeFrame = window.requestAnimationFrame(updateFilmFade);
+  }
+}
+
+window.addEventListener("scroll", queueFilmFade, { passive: true });
+window.addEventListener("resize", queueFilmFade);
+reducedMotion.addEventListener("change", queueFilmFade);
+updateFilmFade();
