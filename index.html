@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Строительные материалы «Кровля и Изоляция»: кровельные покрытия, утеплители, гидроизоляция, водостоки, листовые материалы и крепёж.">
+  <meta name="theme-color" content="#f4f6f3">
+  <title>Кровля и Изоляция — строительные материалы</title>
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="#top">
+        <img src="assets/brand.svg" width="184" height="49" alt="Кровля и Изоляция — на главную">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+        Меню
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Основная навигация">
+        <a href="#materials">Каталог</a>
+        <a href="#supplier">Поставщик</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="film-section" id="film" aria-labelledby="film-title">
+      <div class="shell">
+        <h1 class="section-title" id="film-title">О компании</h1>
+        <figure class="film">
+          <div class="film-frame">
+            <video id="company-video" playsinline controls preload="none" poster="assets/film-poster.webp" aria-labelledby="film-title">
+              <source src="assets/company-film.mp4" type="video/mp4">
+              <a href="assets/company-film.mp4">Открыть ролик MP4</a>
+            </video>
+            <button class="film-play" id="film-play" type="button" aria-label="Воспроизвести ролик «Надёжная защита вашего дома»" hidden></button>
+          </div>
+          <p class="film-error" id="film-error" role="status" hidden>
+            Не удалось запустить плеер. <a href="assets/company-film.mp4">Открыть MP4</a>.
+          </p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell supplier" id="supplier" aria-labelledby="supplier-title">
+      <h2 class="section-title" id="supplier-title">Кровля и Изоляция – ваш надёжный поставщик</h2>
+      <div class="supplier-grid">
+        <article class="supplier-card">
+          <h3>Материалы для кровли</h3>
+          <p>Покрытия для скатных крыш и системы отвода воды.</p>
+        </article>
+        <article class="supplier-card">
+          <h3>Изоляция</h3>
+          <p>Утеплители для дома и материалы для защиты от влаги.</p>
+        </article>
+        <article class="supplier-card">
+          <h3>Комплектующие</h3>
+          <p>Листовые материалы и крепёж для монтажа.</p>
+        </article>
+        <article class="supplier-card supplier-highlight">
+          <h3>Для частных покупателей и организаций</h3>
+          <p>Материалы для строительства нового дома и обновления существующей кровли.</p>
+          <a href="#materials">Перейти к каталогу</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell catalog" id="materials" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <h2 class="section-title" id="catalog-title">Каталог материалов</h2>
+        <form class="catalog-search" role="search" aria-label="Поиск по категориям материалов" hidden>
+          <label for="catalog-query">Поиск по категориям</label>
+          <input type="search" id="catalog-query" name="category" placeholder="Например, утеплитель">
+        </form>
+      </div>
+      <div class="catalog-grid">
+        <article class="category" data-search="Кровельные покрытия Покрытия для скатных крыш. крыша кровля фальц Металлочерепица Гибкая черепица Профнастил">
+          <img src="assets/real-roof.webp" width="1024" height="1024" alt="Образцы кровельных покрытий на стенде" loading="lazy" decoding="async">
+          <div class="category-copy">
+            <h3>Кровельные покрытия</h3>
+            <p>Покрытия для скатных крыш.</p>
+            <details class="category-details">
+              <summary class="category-button" aria-label="Смотреть: Кровельные покрытия">Смотреть</summary>
+              <ul>
+                <li>Металлочерепица</li>
+                <li>Гибкая черепица</li>
+                <li>Профнастил</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="category" data-search="Теплоизоляция Утеплители для крыши, стен и пола. утепление утеплитель xps пенополистирол Каменная вата Плиты XPS Рулонные утеплители">
+          <img src="assets/real-insulation.webp" width="1024" height="551" alt="Плиты, рулоны и цилиндры для теплоизоляции" loading="lazy" decoding="async">
+          <div class="category-copy">
+            <h3>Теплоизоляция</h3>
+            <p>Утеплители для крыши, стен и пола.</p>
+            <details class="category-details">
+              <summary class="category-button" aria-label="Смотреть: Теплоизоляция">Смотреть</summary>
+              <ul>
+                <li>Каменная вата</li>
+                <li>Плиты XPS</li>
+                <li>Рулонные утеплители</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="category" data-search="Гидроизоляция Материалы для защиты конструкций от влаги. вода влага битум рубероид Рулонная гидроизоляция Мембраны Мастики и праймеры">
+          <img src="assets/real-waterproofing.webp" width="1024" height="683" alt="Рулонная гидроизоляция, мастика и праймер" loading="lazy" decoding="async">
+          <div class="category-copy">
+            <h3>Гидроизоляция</h3>
+            <p>Материалы для защиты конструкций от влаги.</p>
+            <details class="category-details">
+              <summary class="category-button" aria-label="Смотреть: Гидроизоляция">Смотреть</summary>
+              <ul>
+                <li>Рулонная гидроизоляция</li>
+                <li>Мембраны</li>
+                <li>Мастики и праймеры</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="category" data-search="Водосточные системы Комплектующие для отвода воды с крыши. водосток сток Желоба Трубы Воронки и соединители">
+          <img src="assets/real-gutter.webp" width="270" height="180" alt="Образцы водосточных труб на фасаде" loading="lazy" decoding="async">
+          <div class="category-copy">
+            <h3>Водосточные системы</h3>
+            <p>Комплектующие для отвода воды с крыши.</p>
+            <details class="category-details">
+              <summary class="category-button" aria-label="Смотреть: Водосточные системы">Смотреть</summary>
+              <ul>
+                <li>Желоба</li>
+                <li>Трубы</li>
+                <li>Воронки и соединители</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="category" data-search="Листовые материалы Плиты и листы для обшивки и основания. осп osb Плиты ОСБ Фанера Гипсокартон">
+          <img src="assets/real-boards.webp" width="1024" height="683" alt="Стопка листовых материалов разных цветов" loading="lazy" decoding="async">
+          <div class="category-copy">
+            <h3>Листовые материалы</h3>
+            <p>Плиты и листы для обшивки и основания.</p>
+            <details class="category-details">
+              <summary class="category-button" aria-label="Смотреть: Листовые материалы">Смотреть</summary>
+              <ul>
+                <li>Плиты ОСБ</li>
+                <li>Фанера</li>
+                <li>Гипсокартон</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="category" data-search="Крепёж Крепёжные элементы для строительных работ. крепления винты метизы дюбели Саморезы и шурупы Болты, гайки и шайбы Монтажные уголки">
+          <img src="assets/real-fasteners.webp" width="1024" height="1024" alt="Саморезы, болты и монтажные уголки" loading="lazy" decoding="async">
+          <div class="category-copy">
+            <h3>Крепёж</h3>
+            <p>Крепёжные элементы для строительных работ.</p>
+            <details class="category-details">
+              <summary class="category-button" aria-label="Смотреть: Крепёж">Смотреть</summary>
+              <ul>
+                <li>Саморезы и шурупы</li>
+                <li>Болты, гайки и шайбы</li>
+                <li>Монтажные уголки</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+      <p class="catalog-empty" role="status" hidden>По этому запросу нет категорий. Попробуйте «кровля», «изоляция» или «крепёж».</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <div>
+        <h2>Кровля и Изоляция</h2>
+        <p class="footer-phone">+7 (930) 343-51-04</p>
+      </div>
+      <p class="footer-description">Кровельные материалы, изоляция и комплектующие</p>
+      <p class="footer-copyright">© 2026 Кровля и Изоляция</p>
+    </div>
+  </footer>
+</body>
+</html>
